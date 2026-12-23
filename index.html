@@ -7,24 +7,31 @@
   <link rel="manifest" href="./manifest.json" />
   <meta name="theme-color" content="#0d47a1" />
   <style>
-    :root { --primary:#0d47a1; --accent:#e65100; --bg:#f4f7fb; --card:#fff; --text:#1b263b; }
+    :root { --primary:#0d47a1; --primary2:#1565c0; --accent:#ef6c00; --bg:#eef3f9; --card:#fff; --text:#102a43; --muted:#486581; }
     * { box-sizing:border-box; font-family:system-ui,-apple-system,"Noto Sans Devanagari",sans-serif; }
     body { margin:0; background:var(--bg); color:var(--text); }
-    header { background:var(--primary); color:#fff; padding:12px 16px; display:flex; align-items:center; justify-content:space-between; gap:10px; }
-    .brand { display:flex; align-items:center; gap:10px; }
-    .brand img { width:42px; height:42px; border-radius:10px; object-fit:cover; background:#fff; }
-    .wrap { max-width:920px; margin:16px auto; padding:0 14px 40px; }
-    .card { background:var(--card); border-radius:14px; padding:18px; box-shadow:0 4px 16px rgba(0,0,0,.06); margin-bottom:14px; }
-    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; }
-    .btn { background:var(--primary); color:#fff; border:0; border-radius:10px; padding:11px 16px; font-weight:600; cursor:pointer; }
-    .btn.sec { background:#eef2f7; color:var(--text); }
+    header { background:linear-gradient(135deg,#0a367a,#1976d2); color:#fff; padding:14px 16px; display:flex; align-items:center; justify-content:space-between; gap:10px; box-shadow:0 4px 16px rgba(10,54,122,.22); }
+    .brand { display:flex; align-items:center; gap:12px; }
+    .brand img { width:50px; height:50px; border-radius:14px; object-fit:cover; background:#fff; border:2px solid rgba(255,255,255,.85); }
+    .wrap { max-width:980px; margin:16px auto; padding:0 14px 48px; }
+    .hero { background:linear-gradient(135deg,#0d47a1 0%,#1e88e5 65%,#ef6c00 160%); color:#fff; border-radius:20px; padding:22px; margin-bottom:16px; box-shadow:0 10px 28px rgba(13,71,161,.18); }
+    .hero h2 { margin:0 0 8px; font-size:24px; }
+    .pill { display:inline-block; background:rgba(255,255,255,.18); padding:5px 12px; border-radius:999px; font-size:12px; margin-bottom:10px; }
+    .card { background:var(--card); border-radius:16px; padding:18px; box-shadow:0 6px 20px rgba(16,42,67,.07); margin-bottom:14px; border:1px solid #e2e8f0; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:12px; }
+    .stat { background:#f8fafc; border:1px solid #cbd5e1; border-radius:14px; padding:14px; }
+    .stat b { font-size:22px; color:var(--primary); display:block; }
+    .btn { background:var(--primary); color:#fff; border:0; border-radius:12px; padding:11px 16px; font-weight:700; cursor:pointer; }
+    .btn.acc { background:var(--accent); }
+    .btn.sec { background:#e2e8f0; color:var(--text); }
     .btn.wa { background:#1b8a4b; }
-    input,select,textarea { width:100%; padding:10px; border:1px solid #cbd5e1; border-radius:8px; margin-top:6px; margin-bottom:10px; }
-    .tile { border:2px solid #e2e8f0; border-radius:14px; padding:16px; text-align:center; cursor:pointer; background:#fff; }
-    .tile.active { border-color:var(--primary); background:#eff6ff; }
+    input,select,textarea { width:100%; padding:10px 12px; border:1px solid #cbd5e1; border-radius:10px; margin-top:5px; margin-bottom:10px; background:#fff; }
+    .tile { border:2px solid #cbd5e1; border-radius:16px; padding:16px; text-align:center; cursor:pointer; background:#f8fafc; }
+    .tile.active { border-color:var(--primary); background:#e3f2fd; box-shadow:0 0 0 3px rgba(25,118,210,.15); }
     .hidden { display:none; }
-    table { width:100%; border-collapse:collapse; margin-top:8px; font-size:14px; }
-    th,td { border:1px solid #dbe2ea; padding:8px; text-align:left; }
+    table { width:100%; border-collapse:collapse; margin-top:10px; font-size:13px; }
+    th,td { border:1px solid #cbd5e1; padding:8px; text-align:left; }
+    th { background:#eff6ff; }
     @media print { .no-print { display:none !important; } body { background:#fff; } }
   </style>
 </head>
@@ -33,94 +40,138 @@
   <div class="brand">
     <img src="./1000583178.png" alt="सानिध्य लोगो" onerror="this.style.display='none'" />
     <div>
-      <div style="font-weight:700;" id="hdrTitle">सानिध्य ज्ञान प्रबोधिनी (सानिध्य प्रिपरेशन)</div>
-      <div style="font-size:12px;opacity:.9;">कराड-तासगाव रोड, गणेश मंदिर जवळ, तुपारी, ता. पलूस, जि. सांगली</div>
+      <div style="font-weight:800;font-size:16px;" id="hdrTitle">सानिध्य ज्ञान प्रबोधिनी (सानिध्य प्रिपरेशन)</div>
+      <div style="font-size:12px;opacity:.92;">कराड-तासगाव रोड, गणेश मंदिर जवळ, तुपारी, ता. पलूस, जि. सांगली</div>
     </div>
   </div>
   <button class="btn sec" onclick="toggleLang()" id="langBtn">English</button>
 </header>
 
 <div class="wrap">
-  <!-- १. स्वागत परिचय -->
-  <section class="card" id="introScreen">
-    <h2 style="margin-top:0;">नमस्कार शिक्षक आणि पालक!</h2>
-    <p>सानिध्य प्रिपरेशन हा केवळ क्लास नाही तर तुमच्या विद्यार्थ्यांच्या शैक्षणिक आणि सर्वांगीण प्रगतीला हातभार लावणारा मार्गदर्शन वर्ग व सोबती आहे. सहवासातून विद्यार्थ्यांची प्रगती साधणे, सुरुवातीची अवस्था ते झालेला बदल पालकांपर्यंत पोहोचवणे हेच ध्येय आहे.</p>
-    <button class="btn" onclick="showLogin()">पुढे जा — तुम्ही कोण आहात? →</button>
+  <!-- परिचय -->
+  <section class="hero" id="introScreen">
+    <span class="pill">इ. १ ली ते ९ वी • शिष्यवृत्ती व सेमी-इंग्रजी मार्गदर्शन</span>
+    <h2>नमस्कार शिक्षक आणि पालक!</h2>
+    <p style="margin:0 0 16px;line-height:1.6;">सानिध्य प्रिपरेशन हा केवळ क्लास नाही तर विद्यार्थ्यांची दैनंदिन हजेरी, परीक्षा गुण, विषयनिहाय प्रगती आणि शिष्यवृत्ती तयारी पालकांपर्यंत पारदर्शकपणे पोहोचवणारा सोबती आहे.</p>
+    <button class="btn acc" onclick="showLogin()">पुढे जा — लॉगिन निवडा →</button>
   </section>
 
-  <!-- २. लॉगिन -->
+  <!-- लॉगिन -->
   <section class="card hidden" id="loginScreen">
-    <h3>लॉगिन निवडा</h3>
+    <h3 style="margin-top:0;">लॉगिन निवडा</h3>
     <div class="grid" style="margin-bottom:14px;">
       <div class="tile active" id="roleDir" onclick="selectRole('director')"><strong>संचालिका</strong><br><small>सौ. प्रियांका गोपाळ पाटसुपे</small></div>
-      <div class="tile" id="roleTea" onclick="selectRole('teacher')"><strong>शिक्षक</strong><br><small id="teaStatus">सध्या बंद</small></div>
-      <div class="tile" id="roleStu" onclick="selectRole('parent')"><strong>विद्यार्थी / पालक</strong><br><small id="parStatus">सध्या बंद</small></div>
+      <div class="tile" id="roleTea" onclick="selectRole('teacher')"><strong>शिक्षक</strong><br><small id="teaStatus">सुरू</small></div>
+      <div class="tile" id="roleStu" onclick="selectRole('parent')"><strong>विद्यार्थी / पालक</strong><br><small id="parStatus">सुरू</small></div>
     </div>
-    <div id="directorLoginBox">
-      <label>संचालिका मोबाईल नंबर (7057925657 / 9309736073)</label>
-      <input id="dirPhone" maxlength="10" placeholder="10 अंकी नंबर" />
-      <label>पासवर्ड / पिन (सुरुवातीस शेवटचे 4 अंक)</label>
-      <input id="dirPin" type="password" maxlength="6" placeholder="4 अंकी पिन" />
-      <button class="btn" onclick="loginDirector()">लॉगिन करा</button>
-      <button class="btn sec" onclick="showIntro()">← परिचय</button>
-    </div>
-    <div id="lockedBox" class="hidden">
-      <p>सध्या शिक्षक व पालक लॉगिन संचालिकांच्या नियंत्रणाखाली बंद आहे. नोंदणी व अहवाल पाहण्यासाठी संचालिका लॉगिन वापरा.</p>
-      <button class="btn sec" onclick="selectRole('director')">संचालिका लॉगिनवर जा</button>
+
+    <div id="authBox">
+      <label id="phoneLabel">मोबाईल नंबर (7057925657 / 9309736073)</label>
+      <input id="authPhone" maxlength="10" placeholder="10 अंकी मोबाईल नंबर" />
+      <label>पिन (शेवटचे 4 अंक किंवा बदललेला पिन)</label>
+      <input id="authPin" type="password" maxlength="6" placeholder="4 अंकी पिन" />
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn" onclick="doLogin()">लॉगिन करा</button>
+        <button class="btn sec" onclick="showIntro()">← परिचय</button>
+      </div>
     </div>
   </section>
 
-  <!-- ३. डॅशबोर्ड -->
+  <!-- डॅशबोर्ड -->
   <section class="hidden" id="dashScreen">
     <div class="card no-print" style="display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;">
-      <div><strong>संचालिका: सौ. प्रियांका गोपाळ पाटसुपे</strong></div>
+      <div><strong id="sessionLabel"></strong></div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
-        <button class="btn sec" onclick="openTab('students')">विद्यार्थी नोंदणी</button>
-        <button class="btn sec" onclick="openTab('teachers')">शिक्षक नोंदणी</button>
-        <button class="btn sec" onclick="openTab('report')">प्रगती व PDF</button>
-        <button class="btn sec" onclick="openTab('settings')">पिन व सेटिंग्ज</button>
+        <button class="btn sec" onclick="openTab('overview')">सारांश</button>
+        <button class="btn sec dir-only" onclick="openTab('students')">विद्यार्थी</button>
+        <button class="btn sec dir-only" onclick="openTab('teachers')">शिक्षक</button>
+        <button class="btn sec" onclick="openTab('attendance')">दैनंदिन हजेरी</button>
+        <button class="btn sec" onclick="openTab('exams')">परीक्षा व विषय गुण</button>
+        <button class="btn sec" onclick="openTab('report')">प्रगती अहवाल / PDF</button>
+        <button class="btn sec dir-only" onclick="openTab('settings')">सेटिंग्ज</button>
         <button class="btn sec" onclick="logout()">बाहेर पडा</button>
       </div>
     </div>
 
-    <div class="card" id="tab-students">
-      <h3>विद्यार्थी नोंदणी (१ ली ते ९ वी)</h3>
-      <input id="sName" placeholder="विद्यार्थ्याचे नाव" />
-      <select id="sStd">
-        <option>१ ली</option><option>२ री</option><option>३ री</option><option>४ थी (शिष्यवृत्ती)</option>
-        <option>५ वी</option><option>६ वी (सेमी-इंग्रजी)</option><option>७ वी (शिष्यवृत्ती / सेमी)</option>
-        <option>८ वी (सेमी-इंग्रजी)</option><option>९ वी (सेमी-इंग्रजी)</option>
-      </select>
-      <input id="sPhone" maxlength="10" placeholder="पालकांचा 10 अंकी मोबाईल नंबर" />
-      <textarea id="sBeforeAfter" placeholder="सुरुवातीची अवस्था -> झालेला बदल, नियमित अभ्यास व सराव"></textarea>
+    <div class="card" id="tab-overview">
+      <h3 style="margin-top:0;">प्रगती सारांश</h3>
+      <div class="grid">
+        <div class="stat"><span id="stStudents">0</span><small>नोंदणीकृत विद्यार्थी</small></div>
+        <div class="stat"><span id="stTeachers">0</span><small>नोंदणीकृत शिक्षक</small></div>
+        <div class="stat"><span id="stPresent">0%</span><small>आजची उपस्थिती</small></div>
+        <div class="stat"><span id="stAvg">0%</span><small>सरासरी परीक्षा गुण</small></div>
+      </div>
+    </div>
+
+    <div class="card hidden" id="tab-students">
+      <h3>विद्यार्थी नोंदणी</h3>
+      <div class="grid">
+        <input id="sName" placeholder="विद्यार्थ्याचे नाव" />
+        <select id="sStd">
+          <option>१ ली</option><option>२ री</option><option>३ री</option><option>४ थी (शिष्यवृत्ती)</option>
+          <option>५ वी</option><option>६ वी (सेमी-इंग्रजी)</option><option>७ वी (शिष्यवृत्ती / सेमी)</option>
+          <option>८ वी (सेमी-इंग्रजी)</option><option>९ वी (सेमी-इंग्रजी)</option>
+        </select>
+        <input id="sPhone" maxlength="10" placeholder="पालक मोबाईल (हाच लॉगिन आयडी)" />
+      </div>
+      <textarea id="sNote" placeholder="सुरुवातीची अवस्था -> झालेला बदल"></textarea>
       <button class="btn" onclick="addStudent()">विद्यार्थी जतन करा</button>
       <table id="stuTable"><thead><tr><th>नाव</th><th>इयत्ता</th><th>पालक नंबर</th><th>पिन</th><th>कृती</th></tr></thead><tbody></tbody></table>
     </div>
 
     <div class="card hidden" id="tab-teachers">
       <h3>शिक्षक नोंदणी</h3>
-      <input id="tName" placeholder="शिक्षकाचे नाव" />
-      <input id="tSub" placeholder="शिकवत असलेले विषय" />
-      <input id="tPhone" maxlength="10" placeholder="शिक्षकांचा 10 अंकी मोबाईल नंबर" />
+      <div class="grid">
+        <input id="tName" placeholder="शिक्षकाचे नाव" />
+        <input id="tSub" placeholder="विषय (उ. गणित, विज्ञान)" />
+        <input id="tPhone" maxlength="10" placeholder="शिक्षक मोबाईल (लॉगिन आयडी)" />
+      </div>
       <button class="btn" onclick="addTeacher()">शिक्षक जतन करा</button>
       <table id="teaTable"><thead><tr><th>नाव</th><th>विषय</th><th>मोबाईल</th><th>पिन</th></tr></thead><tbody></tbody></table>
     </div>
 
+    <div class="card hidden" id="tab-attendance">
+      <h3>दैनंदिन उपस्थिती (हजेरी)</h3>
+      <label>तारीख: <input type="date" id="attDate" onchange="renderAtt()" /></label>
+      <table id="attTable"><thead><tr><th>विद्यार्थी</th><th>इयत्ता</th><th>स्थिती</th></tr></thead><tbody></tbody></table>
+      <button class="btn" style="margin-top:10px;" onclick="saveAtt()">हजेरी जतन करा</button>
+    </div>
+
+    <div class="card hidden" id="tab-exams">
+      <h3>परीक्षा गुण व विषयनिहाय प्रगती</h3>
+      <select id="exStudent"></select>
+      <input id="exTitle" placeholder="परीक्षेचे नाव (उ. घटक चाचणी १ / शिष्यवृत्ती सराव)" />
+      <div class="grid">
+        <input id="mMar" type="number" placeholder="मराठी (प्राप्त)" />
+        <input id="mMarT" type="number" value="25" placeholder="मराठी (एकूण)" />
+        <input id="mMat" type="number" placeholder="गणित (प्राप्त)" />
+        <input id="mMatT" type="number" value="25" placeholder="गणित (एकूण)" />
+        <input id="mEng" type="number" placeholder="इंग्रजी (प्राप्त)" />
+        <input id="mEngT" type="number" value="25" placeholder="इंग्रजी (एकूण)" />
+        <input id="mSci" type="number" placeholder="विज्ञान (प्राप्त)" />
+        <input id="mSciT" type="number" value="25" placeholder="विज्ञान (एकूण)" />
+        <input id="mSch" type="number" placeholder="शिष्यवृत्ती / बुद्धिमत्ता (प्राप्त)" />
+        <input id="mSchT" type="number" value="50" placeholder="शिष्यवृत्ती (एकूण)" />
+      </div>
+      <button class="btn" onclick="addExam()">गुण जतन करा</button>
+      <table id="exTable"><thead><tr><th>विद्यार्थी</th><th>परीक्षा</th><th>मराठी</th><th>गणित</th><th>इंग्रजी</th><th>विज्ञान</th><th>शिष्यवृत्ती</th><th>एकूण %</th></tr></thead><tbody></tbody></table>
+    </div>
+
     <div class="card hidden" id="tab-report">
-      <h3>विद्यार्थी प्रगती अहवाल (PDF / Print / WhatsApp)</h3>
-      <select id="repSelect" onchange="renderReport()"></select>
-      <div id="reportPaper" class="card" style="border:1px solid #cbd5e1;"></div>
+      <h3>प्रगती अहवाल (PDF / Print / WhatsApp)</h3>
+      <select id="repStudent" onchange="renderReport()"></select>
+      <div id="reportPaper" class="card"></div>
       <div class="no-print" style="display:flex;gap:10px;flex-wrap:wrap;">
-        <button class="btn" onclick="window.print()">PDF डाउनलोड / प्रिंट</button>
+        <button class="btn" onclick="window.print()">PDF / प्रिंट</button>
         <button class="btn wa" onclick="sendWA()">WhatsApp वर पाठवा</button>
       </div>
     </div>
 
     <div class="card hidden" id="tab-settings">
-      <h3>पिन बदला व लॉगिन नियंत्रण</h3>
-      <label><input type="checkbox" id="allowTP" onchange="saveFlags()" /> शिक्षक व पालक लॉगिन सुरू करा</label>
-      <input id="newPin" maxlength="6" placeholder="संचालिका नवीन पिन" />
-      <button class="btn" onclick="changeDirPin()">पिन बदला</button>
+      <h3>लॉगिन नियंत्रण व पिन</h3>
+      <label><input type="checkbox" id="allowTP" checked onchange="saveFlags()" /> शिक्षक व पालक लॉगिन सुरू ठेवा</label>
+      <input id="newDirPin" maxlength="6" placeholder="संचालिका नवीन पिन (लॉगिन नंबरसाठी)" />
+      <button class="btn" onclick="changeDirPin()">संचालिका पिन बदला</button>
     </div>
   </section>
 </div>
@@ -131,90 +182,151 @@ const DB = {
   set(k,v){ localStorage.setItem(k,JSON.stringify(v)); }
 };
 const DEFAULT_DIRS = { "7057925657":"5657", "9309736073":"6073" };
-let lang = "mr";
+let role = "director", session = null, lang = "mr";
+attDate.value = new Date().toISOString().slice(0,10);
 
 function toggleLang(){
   lang = lang === "mr" ? "en" : "mr";
-  document.getElementById("langBtn").textContent = lang === "mr" ? "English" : "मराठी";
-  document.getElementById("hdrTitle").textContent = lang === "mr"
-    ? "सानिध्य ज्ञान प्रबोधिनी (सानिध्य प्रिपरेशन)"
-    : "Sanidhya Dnyan Prabodhini (Sanidhya Preparation)";
+  langBtn.textContent = lang === "mr" ? "English" : "मराठी";
+  hdrTitle.textContent = lang === "mr" ? "सानिध्य ज्ञान प्रबोधिनी (सानिध्य प्रिपरेशन)" : "Sanidhya Dnyan Prabodhini (Sanidhya Preparation)";
 }
 function showIntro(){ introScreen.classList.remove("hidden"); loginScreen.classList.add("hidden"); }
 function showLogin(){ introScreen.classList.add("hidden"); loginScreen.classList.remove("hidden"); syncFlags(); }
 function selectRole(r){
+  role = r;
   roleDir.classList.toggle("active", r==="director");
   roleTea.classList.toggle("active", r==="teacher");
   roleStu.classList.toggle("active", r==="parent");
-  const flags = DB.get("sp_flags",{allowTP:false});
-  const open = (r==="director") || flags.allowTP;
-  directorLoginBox.classList.toggle("hidden", !open);
-  lockedBox.classList.toggle("hidden", open);
+  phoneLabel.textContent = r==="director" ? "संचालिका मोबाईल (7057925657 / 9309736073)" : (r==="teacher" ? "शिक्षक मोबाईल नंबर" : "पालक मोबाईल नंबर");
 }
 function syncFlags(){
-  const flags = DB.get("sp_flags",{allowTP:false});
-  allowTP.checked = !!flags.allowTP;
-  teaStatus.textContent = flags.allowTP ? "सुरू" : "सध्या बंद";
-  parStatus.textContent = flags.allowTP ? "सुरू" : "सध्या बंद";
+  const f = DB.get("sp_flags",{allowTP:true});
+  allowTP.checked = !!f.allowTP;
+  teaStatus.textContent = f.allowTP ? "सुरू" : "बंद";
+  parStatus.textContent = f.allowTP ? "सुरू" : "बंद";
 }
 function saveFlags(){ DB.set("sp_flags",{allowTP:allowTP.checked}); syncFlags(); }
-function loginDirector(){
-  const p = dirPhone.value.trim(), pin = dirPin.value.trim();
-  const custom = DB.get("sp_dir_pins",{});
-  const expected = custom[p] || DEFAULT_DIRS[p];
-  if(!expected || pin !== expected){ alert("मोबाईल नंबर किंवा पिन चुकीचा आहे."); return; }
+
+function doLogin(){
+  const p = authPhone.value.replace(/\D/g,"").slice(0,10);
+  const pin = authPin.value.trim();
+  const f = DB.get("sp_flags",{allowTP:true});
+  if(role==="director"){
+    const custom = DB.get("sp_dir_pins",{});
+    const exp = custom[p] || DEFAULT_DIRS[p];
+    if(!exp || pin!==exp){ alert("संचालिका नंबर किंवा पिन चुकीचा आहे."); return; }
+    session = { role:"director", name:"सौ. प्रियांका गोपाळ पाटसुपे", phone:p };
+  } else if(role==="teacher"){
+    if(!f.allowTP){ alert("शिक्षक लॉगिन बंद आहे."); return; }
+    const t = DB.get("sp_teachers",[]).find(x=>x.phone===p && x.pin===pin);
+    if(!t){ alert("शिक्षक नोंदणी/पिन तपासा."); return; }
+    session = { role:"teacher", name:t.name, phone:p };
+  } else {
+    if(!f.allowTP){ alert("पालक लॉगिन बंद आहे."); return; }
+    const s = DB.get("sp_students",[]).find(x=>x.phone===p && x.pin===pin);
+    if(!s){ alert("पालक नंबर किंवा पिन (शेवटचे ४ अंक) तपासा."); return; }
+    session = { role:"parent", name:s.name+" (पालक)", phone:p };
+  }
   loginScreen.classList.add("hidden"); dashScreen.classList.remove("hidden");
+  sessionLabel.textContent = `${session.role.toUpperCase()} : ${session.name}`;
+  document.querySelectorAll(".dir-only").forEach(el=>el.classList.toggle("hidden", session.role!=="director"));
   renderAll();
 }
 function changeDirPin(){
-  const p = dirPhone.value.trim(), np = newPin.value.trim();
-  if(!DEFAULT_DIRS[p] || np.length < 4){ alert("वैध नंबर आणि किमान ४ अंकी पिन टाका."); return; }
-  const custom = DB.get("sp_dir_pins",{}); custom[p] = np; DB.set("sp_dir_pins",custom);
-  newPin.value=""; alert("पिन बदलला.");
+  const p = session?.phone;
+  const np = newDirPin.value.trim();
+  if(!DEFAULT_DIRS[p] || np.length<4){ alert("किमान ४ अंकी पिन टाका."); return; }
+  const c = DB.get("sp_dir_pins",{}); c[p]=np; DB.set("sp_dir_pins",c); newDirPin.value=""; alert("पिन बदलला.");
 }
-function logout(){ dashScreen.classList.add("hidden"); showLogin(); }
+function logout(){ session=null; dashScreen.classList.add("hidden"); showLogin(); }
 function openTab(name){
-  ["students","teachers","report","settings"].forEach(t=>document.getElementById("tab-"+t).classList.toggle("hidden",t!==name));
+  ["overview","students","teachers","attendance","exams","report","settings"].forEach(t=>document.getElementById("tab-"+t).classList.toggle("hidden",t!==name));
   renderAll();
 }
 function addStudent(){
-  const name=sName.value.trim(), std=sStd.value, phone=sPhone.value.replace(/\D/g,"").slice(0,10), note=sBeforeAfter.value.trim();
-  if(!name || phone.length!==10){ alert("नाव आणि १० अंकी पालक नंबर टाका."); return; }
-  const list = DB.get("sp_students",[]);
-  list.push({name,std,phone,pin:phone.slice(-4),note});
-  DB.set("sp_students",list); sName.value=sPhone.value=sBeforeAfter.value=""; renderAll();
+  const name=sName.value.trim(), std=sStd.value, phone=sPhone.value.replace(/\D/g,"").slice(0,10), note=sNote.value.trim();
+  if(!name || phone.length!==10){ alert("नाव व १० अंकी नंबर टाका."); return; }
+  const l=DB.get("sp_students",[]); l.push({name,std,phone,pin:phone.slice(-4),note}); DB.set("sp_students",l);
+  sName.value=sPhone.value=sNote.value=""; renderAll();
 }
 function delStudent(i){ const l=DB.get("sp_students",[]); l.splice(i,1); DB.set("sp_students",l); renderAll(); }
 function addTeacher(){
   const name=tName.value.trim(), sub=tSub.value.trim(), phone=tPhone.value.replace(/\D/g,"").slice(0,10);
-  if(!name || phone.length!==10){ alert("नाव आणि १० अंकी नंबर टाका."); return; }
-  const list = DB.get("sp_teachers",[]);
-  list.push({name,sub,phone,pin:phone.slice(-4)});
-  DB.set("sp_teachers",list); tName.value=tSub.value=tPhone.value=""; renderAll();
+  if(!name || phone.length!==10){ alert("नाव व १० अंकी नंबर टाका."); return; }
+  const l=DB.get("sp_teachers",[]); l.push({name,sub,phone,pin:phone.slice(-4)}); DB.set("sp_teachers",l);
+  tName.value=tSub.value=tPhone.value=""; renderAll();
+}
+function renderAtt(){
+  const d = attDate.value;
+  const students = DB.get("sp_students",[]);
+  const rec = DB.get("sp_att",{})[d] || {};
+  attTable.querySelector("tbody").innerHTML = students.map(s=>`
+    <tr><td>${s.name}</td><td>${s.std}</td><td>
+      <select data-phone="${s.phone}" class="attSel">
+        <option value="P" ${rec[s.phone]==="P"?"selected":""}>हजर (P)</option>
+        <option value="A" ${rec[s.phone]==="A"?"selected":""}>गैरहजर (A)</option>
+      </select>
+    </td></tr>`).join("");
+}
+function saveAtt(){
+  const d = attDate.value;
+  const all = DB.get("sp_att",{});
+  all[d] = {};
+  document.querySelectorAll(".attSel").forEach(sel=>all[d][sel.dataset.phone]=sel.value);
+  DB.set("sp_att",all); alert("हजेरी जतन झाली."); renderOverview();
+}
+function addExam(){
+  const idx = +exStudent.value;
+  const students = DB.get("sp_students",[]);
+  const s = students[idx]; if(!s) return;
+  const got = [+mMar.value||0, +mMat.value||0, +mEng.value||0, +mSci.value||0, +mSch.value||0];
+  const tot = [+mMarT.value||1, +mMatT.value||1, +mEngT.value||1, +mSciT.value||1, +mSchT.value||1];
+  const pct = ((got.reduce((a,b)=>a+b,0)/tot.reduce((a,b)=>a+b,0))*100).toFixed(1);
+  const exams = DB.get("sp_exams",[]);
+  exams.push({phone:s.phone, name:s.name, title:exTitle.value.trim()||"चाचणी", got, tot, pct});
+  DB.set("sp_exams",exams); exTitle.value=""; renderAll();
+}
+function renderOverview(){
+  const students = DB.get("sp_students",[]);
+  const teachers = DB.get("sp_teachers",[]);
+  const rec = DB.get("sp_att",{})[attDate.value] || {};
+  const pCount = Object.values(rec).filter(v=>v==="P").length;
+  const attPct = students.length ? Math.round((pCount/students.length)*100) : 0;
+  const exams = DB.get("sp_exams",[]);
+  const avg = exams.length ? (exams.reduce((a,b)=>a+Number(b.pct),0)/exams.length).toFixed(1) : 0;
+  stStudents.textContent = students.length;
+  stTeachers.textContent = teachers.length;
+  stPresent.textContent = attPct+"%";
+  stAvg.textContent = avg+"%";
 }
 function renderAll(){
   const students = DB.get("sp_students",[]);
+  const teachers = DB.get("sp_teachers",[]);
   stuTable.querySelector("tbody").innerHTML = students.map((s,i)=>
     `<tr><td>${s.name}</td><td>${s.std}</td><td>${s.phone}</td><td>${s.pin}</td><td><button class="btn sec" onclick="delStudent(${i})">हटवा</button></td></tr>`).join("");
-  const teachers = DB.get("sp_teachers",[]);
   teaTable.querySelector("tbody").innerHTML = teachers.map(t=>
     `<tr><td>${t.name}</td><td>${t.sub}</td><td>${t.phone}</td><td>${t.pin}</td></tr>`).join("");
-  repSelect.innerHTML = students.map((s,i)=>`<option value="${i}">${s.name} (${s.std})</option>`).join("");
-  renderReport();
+  const opts = students.map((s,i)=>`<option value="${i}">${s.name} (${s.std})</option>`).join("");
+  exStudent.innerHTML = opts; repStudent.innerHTML = opts;
+  renderAtt();
+  const exams = DB.get("sp_exams",[]).filter(e=>session?.role!=="parent" || e.phone===session.phone);
+  exTable.querySelector("tbody").innerHTML = exams.map(e=>
+    `<tr><td>${e.name}</td><td>${e.title}</td><td>${e.got[0]}/${e.tot[0]}</td><td>${e.got[1]}/${e.tot[1]}</td><td>${e.got[2]}/${e.tot[2]}</td><td>${e.got[3]}/${e.tot[3]}</td><td>${e.got[4]}/${e.tot[4]}</td><td><strong>${e.pct}%</strong></td></tr>`).join("");
+  renderReport(); renderOverview();
 }
 function renderReport(){
   const students = DB.get("sp_students",[]);
-  const s = students[repSelect.value || 0];
-  if(!s){ reportPaper.innerHTML="<p>अहवालासाठी आधी विद्यार्थी नोंदवा.</p>"; return; }
-  reportPaper.innerHTML = `<h4>प्रगती अहवाल — ${s.name}</h4>
-    <p><strong>इयत्ता:</strong> ${s.std} | <strong>पालक नंबर:</strong> ${s.phone}</p>
-    <p><strong>सुरुवातीची अवस्था व बदल / अभ्यास:</strong> ${s.note || "नोंद बाकी"}</p>`;
+  const s = students[repStudent.value||0];
+  if(!s){ reportPaper.innerHTML="<p>विद्यार्थी नोंदवा.</p>"; return; }
+  const ex = DB.get("sp_exams",[]).filter(e=>e.phone===s.phone).slice(-1)[0];
+  reportPaper.innerHTML = `<h4>${s.name} (${s.std})</h4>
+    <p>पालक नंबर: ${s.phone} | बदल: ${s.note || "-"}</p>
+    ${ex ? `<p><strong>${ex.title}:</strong> मराठी ${ex.got[0]}/${ex.tot[0]}, गणित ${ex.got[1]}/${ex.tot[1]}, इंग्रजी ${ex.got[2]}/${ex.tot[2]}, विज्ञान ${ex.got[3]}/${ex.tot[3]}, शिष्यवृत्ती ${ex.got[4]}/${ex.tot[4]} — <strong>${ex.pct}%</strong></p>` : "<p>अद्याप परीक्षा गुण नाहीत.</p>"}`;
 }
 function sendWA(){
   const students = DB.get("sp_students",[]);
-  const s = students[repSelect.value || 0];
-  if(!s) return;
-  const txt = encodeURIComponent(`सानिध्य प्रिपरेशन प्रगती अहवाल\nविद्यार्थी: ${s.name} (${s.std})\nनोंद: ${s.note || "-"}`);
+  const s = students[repStudent.value||0]; if(!s) return;
+  const txt = encodeURIComponent(`सानिध्य प्रिपरेशन अहवाल: ${s.name} (${s.std})\n${reportPaper.innerText}`);
   window.open(`https://wa.me/91${s.phone}?text=${txt}`,"_blank");
 }
 if("serviceWorker" in navigator){ navigator.serviceWorker.register("./sw.js").catch(()=>{}); }
