@@ -1,0 +1,17 @@
+{
+  "name": "सानिध्य प्रिपरेशन",
+  "short_name": "सानिध्य",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#0d47a1",
+  "icons": [
+    {
+      "src": "./1000583178.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
