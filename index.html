@@ -269,6 +269,8 @@
           <input type="file" accept=".json,application/json" style="display:none;" onchange="importBackupToCloud(event)" />
         </label>
         <button class="btn sec" onclick="checkUpdate()">🔄 ॲप अपडेट तपासा</button>
+        <button class="btn wa dir-only" onclick="shareAppLink()">🔗 ॲप लिंक शेअर करा</button>
+        <button class="btn sec dir-only" onclick="copyAppLink()">📋 लिंक कॉपी करा</button>
       </div>
     </div>
   </section>
@@ -293,6 +295,7 @@ const STATE_REF = doc(db, "sanidhya_state", "main");
 
 const DEFAULT_DIRS = { "7057925657": "5657", "9309736073": "6073" };
 const LOCAL_KEY = "sp_cloud_cache_v1";
+const APP_SHARE_URL = "https://gsankalp123-hub.github.io/sanidhya-app/";
 
 let state = (() => {
   try { return JSON.parse(localStorage.getItem(LOCAL_KEY)) || {}; } catch { return {}; }
@@ -346,6 +349,13 @@ onSnapshot(STATE_REF, (snap) => {
   syncStatus.textContent = "⚠️ Rules तपासा";
   console.error(err);
 });
+
+function syncDirectorShareButtons() {
+  const isDirector = !!(session && session.role === "director");
+  document.querySelectorAll("#tab-settings .dir-only").forEach(el => {
+    el.classList.toggle("hidden", !isDirector);
+  });
+}
 
 window.syncBadges = function() {
   const f = state.flags || { teacherOn: true, parentOn: true };
@@ -401,6 +411,7 @@ window.doLogin = function() {
   document.querySelectorAll(".dir-only").forEach(el => el.classList.toggle("hidden", session.role !== "director"));
   document.querySelectorAll(".dir-tea-only").forEach(el => el.classList.toggle("hidden", session.role === "parent"));
   document.querySelectorAll(".tea-only").forEach(el => el.classList.toggle("hidden", session.role !== "teacher"));
+  syncDirectorShareButtons();
   openTab("overview");
 };
 window.logout = function() { session = null; dashScreen.classList.add("hidden"); showLogin(); };
@@ -408,6 +419,7 @@ window.openTab = function(name) {
   ["overview","students","teachers","attendance","exams","report","teaPin","settings"].forEach(t =>
     document.getElementById("tab-" + t).classList.toggle("hidden", t !== name));
   document.querySelectorAll("#navBar .btn").forEach(b => b.classList.toggle("active", b.dataset.tab === name));
+  syncDirectorShareButtons();
   renderAll();
 };
 window.clearStuForm = function() { editStuId.value = sName.value = sPhone.value = sNote.value = ""; };
@@ -613,6 +625,34 @@ window.checkUpdate = function() {
   if ("serviceWorker" in navigator) navigator.serviceWorker.getRegistrations().then(rs => rs.forEach(r => r.update()));
   alert("अपडेट तपासले आहे."); location.reload(true);
 };
+window.copyAppLink = async function () {
+  if (session?.role !== "director") { alert("फक्त संचालिका लिंक कॉपी करू शकतात."); return; }
+  try {
+    await navigator.clipboard.writeText(APP_SHARE_URL);
+    alert("ॲपची लिंक कॉपी झाली आहे!");
+  } catch {
+    prompt("ही लिंक कॉपी करा:", APP_SHARE_URL);
+  }
+};
+window.shareAppLink = function () {
+  if (session?.role !== "director") { alert("फक्त संचालिका लिंक शेअर करू शकतात."); return; }
+  const msg = encodeURIComponent(
+    "सानिध्य ज्ञान प्रबोधिनी (सानिध्य प्रिपरेशन) ॲप लिंक:\n" +
+    APP_SHARE_URL + "\n\n" +
+    "• शिक्षक: नोंदणीकृत मोबाईल नंबर व पिन टाकून लॉगिन करा.\n" +
+    "• पालक: १० अंकी मोबाईल नंबर व शेवटचे ४ अंक टाकून लॉगिन करा.\n" +
+    "• सूचना: पहिल्यांदा Chrome मध्ये उघडून हवे असल्यास Install app करा."
+  );
+  if (navigator.share) {
+    navigator.share({
+      title: "सानिध्य प्रिपरेशन ॲप",
+      text: "शिक्षक व पालकांसाठी सानिध्य प्रिपरेशन लॉगिन लिंक",
+      url: APP_SHARE_URL
+    }).catch(() => window.open(`https://wa.me/?text=${msg}`, "_blank"));
+  } else {
+    window.open(`https://wa.me/?text=${msg}`, "_blank");
+  }
+};
 function renderAll() {
   stuTable.querySelector("tbody").innerHTML = state.students.map(s => `
     <tr><td>${s.name}</td><td>${s.std}</td><td>${s.phone}</td><td>${s.phone.slice(-4)}</td><td>${s.note || "-"}</td>
@@ -629,10 +669,11 @@ function renderAll() {
     <tr><td>${e.date}</td><td>${e.name}</td><td>${e.title}</td><td>${e.subject}</td><td>${e.got}/${e.tot}</td><td><strong>${e.pct}%</strong></td>
     <td>म:${e.remMar || "-"} / ग:${e.remMat || "-"} / इं:${e.remEng || "-"}</td>
     <td>${session.role === "director" ? `<button class="btn del sm" onclick="delExam(${e.id})">हटवा</button>` : "-"}</td></tr>`).join("");
-  renderOverview(); renderReport(); syncBadges();
+  renderOverview(); renderReport(); syncBadges(); syncDirectorShareButtons();
 }
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js").catch(() => {});
 syncBadges();
+syncDirectorShareButtons();
 </script>
 </body>
 </html>
